@@ -1,27 +1,36 @@
-import './App.css'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Home from './Components/HomePage';
-import ProjectShowcase from './Components/Projects/project';
-import CertificationShowcase from './Components/Certefication/Certefication';
-import LargeCard from './Components/Projects/LargeCard';
-import Loading from "./Components/LoadingPage";
-import NotfoundPage from './Components/NotfoundPage';
-function App() {
+import { useEffect, useState } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import Navbar from "./sections/Navbar";
+import Home from "./pages/Home";
+import ProjectsPage from "./pages/ProjectsPage";
+import NotFound from "./pages/NotFound";
+import Preloader from "./ui/Preloader";
+import { Background } from "./ui/primitives";
+
+export default function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const t = setTimeout(() => setLoading(false), 2300);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
-    <Router>
-
-      <Routes>
-   
-        <Route path="/" element={<Home/>} />
-        <Route path="/projects" element={<ProjectShowcase />} />
-        <Route path="/certificates" element={<CertificationShowcase />} />
-        <Route path="/project" element={<LargeCard />} />
-        <Route path="/loading" element={<Loading />} />
-        <Route path="*" element={<NotfoundPage />} />
-      </Routes>
-
-    </Router>
-  )
+    <BrowserRouter>
+      <Background />
+      <AnimatePresence>{loading && <Preloader />}</AnimatePresence>
+      {!loading && (
+        <>
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/certificates" element={<Navigate to="/#certifications" replace />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </>
+      )}
+    </BrowserRouter>
+  );
 }
-
-export default App

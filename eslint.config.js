@@ -29,10 +29,17 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
+      'react/prop-types': 'off',
+      'react/no-unescaped-entities': 'off',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
       ],
     },
+  },
+  {
+    // React Three Fiber elements use three.js props (position, intensity, ...)
+    files: ['src/three/**/*.{js,jsx}'],
+    rules: { 'react/no-unknown-property': 'off' },
   },
 ]

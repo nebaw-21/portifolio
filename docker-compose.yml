@@ -1,0 +1,8 @@
+services:
+  portfolio:
+    build: .
+    image: nebiyu-portfolio:latest
+    container_name: nebiyu-portfolio
+    ports:
+      - "8080:80"
+    restart: unless-stopped
